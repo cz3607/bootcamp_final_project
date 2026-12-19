@@ -33,11 +33,16 @@ Train and test split: We split by time, not randomly, so the model never gets to
 
 **Simple guesses (baselines):**
 -No change: next year's price is the same as this year's.
-Repeat last year: next year's increase is the same percent as this year's.
+
+-Repeat last year: next year's increase is the same percent as this year's.
+
 Models:
 -Linear regression
+
 -Random forest (300 trees)
+
 -Neural network in PyTorch (one hidden layer with 16 neurons, trained for 500 epochs)
+
 -Chronos-Bolt (Small), a pretrained forecasting model from Hugging Face
 
 To measure error, we take how far off each predicted price is in dollars and average it. We also show the error as a percent of the price, since being off by $500 matters more for a $7,000 school than a $60,000 school.
@@ -55,7 +60,11 @@ Our main takeaway is that a school's own recent price increases are the best pre
 
 **Next steps:**
 -We can add data on how prices get set. A column for whether CUNY and SUNY tuition was -frozen that year, plus things like enrollment, endowment, and state funding, would let the model see policy changes.
+
 -Our data is a little outdated. We could try predicting 2024-25 tuition for every school and check it against the real prices.
+
 -Our data could also include more schools since 27 schools in one state is a small sample. Using schools from other states would give the models more examples, including states that didn't freeze tuition.
+
 -We can try to predict net price rather than just the sticker price since most students don't pay the sticker price. IPEDS also has the average price after financial aid, which matters more to families.
+
 -Total cost can also be predicted. Room and board went up faster than tuition after 2020, so total cost would give a fuller picture.
