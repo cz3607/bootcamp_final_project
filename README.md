@@ -13,15 +13,19 @@ The data comes from IPEDS (the Integrated Postsecondary Education Data System), 
 **Cleaning:** The file has several rows per school and the years going across as columns. We pulled out the rows we needed (in-state tuition, out-of-state tuition, room and board) and reshaped them into one row per school per year. We dropped the CUNY Graduate Center because it was missing most of its data. Anything that had $0 room and board was changed to “missing”, since it means that the school doesn't have dorms. We also added a column for public vs. private, since the data didn't have one (but was useful for analysis).
 
 **EDA Results:**
+
 Private schools cost a lot more and went up more. From 2002 to 2023, the median private school went from $23,500 to about $60,000 (up about 156%), and the median public school went from $3,500 to about $7,450 (up about 113%).
 
 **Median tuition**
+
 Public and private schools raise prices in different ways. Private schools go up a little every year, usually 2% to 6%. Public schools jump around because the state budget decides how much CUNY and SUNY can charge. There were big jumps in 2003, 2009 and 2011, set increases of $300 a year through 2015 and $200 a year for 2017 to 2019, and then no increases at all after 2019 because of the tuition freeze.
 
 **Yearly growth**
+
 For private schools, last year's increase is a good clue for next year's. The correlation between this year's growth and next year's growth was about 0.42 for private schools, but about -0.11 for public schools, since a big public increase is usually followed by a flat year.
 
 **This Year vs Next Year**
+
 Tuition isn't the whole cost. At public schools with dorms, room and board costs about two to three times as much as tuition, so living on campus kept getting more expensive even during the freeze.
 
 ## 3. Models and Methods
@@ -57,6 +61,7 @@ The random forest had the lowest average error in dollars, about $315 per school
 Chronos, the pretrained model from Hugging Face, had the second-worst dollar error ($733), but it did well on public schools (1.03%), better than all three of our trained models and about the same as repeating last year. For private schools, it was the worst model (2.51%). The chart below shows why: for private schools, Chronos predicted increases of only about 1% a year, falling to slightly below zero for 2023, while real increases were 2% to 4%. For example, it guessed NYU's 2023 tuition would be $57,580, which is lower than NYU's 2022 price. So Chronos mostly predicts that next year's price will be about the same as this year's. That happens to work for public schools during the freeze, but not for private schools that go up every year. It was never trained on tuition, and with only about 20 yearly prices per school, it doesn't pick up the steady upward trend.
 
 **Predicted vs actual**
+
 In the training years, a flat year at CUNY or SUNY was usually followed by an increase, because the state kept approving raises. So the models expected an increase after public tuition went flat in 2020. But New York froze tuition, so it stayed flat. Nothing in the price data tells a model that the rules changed, which is why "no change" was the best guess for public schools.
 
 ## 5. Conclusion and Next Steps
