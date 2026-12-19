@@ -1,5 +1,6 @@
 # Predicting College Tuition in New York
 Final Data Bootcamp Project for Richard Lin, Sahana Rodomar, and Celina Zhou
+Link for original data: https://nces.ed.gov/ipeds/SummaryTables/price-trend 
 
 ## 1. Introduction
 College keeps getting more expensive, and families have to plan for next year's price before it's announced. We wanted to see how well we could predict that. Our question: given a school’s tuition history, can you predict its in-state tuition next year?
