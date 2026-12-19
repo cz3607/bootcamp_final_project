@@ -1,5 +1,6 @@
 # Predicting College Tuition in New York
 Final Data Bootcamp Project for Richard Lin, Sahana Rodomar, and Celina Zhou
+
 Link for original data: https://nces.ed.gov/ipeds/SummaryTables/price-trend 
 
 ## 1. Introduction
