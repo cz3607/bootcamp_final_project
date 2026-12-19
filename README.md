@@ -36,7 +36,9 @@ Train and test split: We split by time, not randomly, so the model never gets to
 
 -Repeat last year: next year's increase is the same percent as this year's.
 
-Models:
+
+**Models:**
+
 -Linear regression
 
 -Random forest (300 trees)
@@ -44,6 +46,7 @@ Models:
 -Neural network in PyTorch (one hidden layer with 16 neurons, trained for 500 epochs)
 
 -Chronos-Bolt (Small), a pretrained forecasting model from Hugging Face
+
 
 To measure error, we take how far off each predicted price is in dollars and average it. We also show the error as a percent of the price, since being off by $500 matters more for a $7,000 school than a $60,000 school.
 
