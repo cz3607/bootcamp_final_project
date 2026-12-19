@@ -32,6 +32,7 @@ Our features: Everything comes from the dataset: this year's tuition growth, the
 Train and test split: We split by time, not randomly, so the model never gets to learn from the future. We trained on target years 2006 to 2018 (351 rows) and tested on 2019 to 2023 (135 rows).
 
 **Simple guesses (baselines):**
+
 -No change: next year's price is the same as this year's.
 
 -Repeat last year: next year's increase is the same percent as this year's.
