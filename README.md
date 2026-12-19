@@ -68,6 +68,7 @@ In the training years, a flat year at CUNY or SUNY was usually followed by an in
 Our main takeaway is that a school's own recent price increases are the best predictor of its next one. Our trained models were about as good as simply repeating last year's increase. They did a bit better for private schools, where prices go up steadily, but they couldn't predict the public school tuition freeze, since tuition is decided by college boards and the state government. The pretrained Hugging Face model didn't fix this. It predicted prices would stay about flat, which worked for public schools during the freeze but missed the steady increases at private schools. A model trained on our own data did better than a general-purpose model that was never trained on tuition.
 
 **Next steps:**
+
   -We can add data on how prices get set. A column for whether CUNY and SUNY tuition was -frozen that year, plus things like enrollment, endowment, and state funding, would let the model see policy changes.
 
   -Our data is a little outdated. We could try predicting 2024-25 tuition for every school and check it against the real prices.
